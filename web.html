@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Posts and Stories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+        }
+        .feed {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .post, .story {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: white;
+        }
+        .post {
+            border-left: 5px solid #28a745;
+        }
+        .story {
+            border-left: 5px solid #ffc107;
+        }
+        .post h3, .story h3 {
+            margin-top: 0;
+        }
+        .add-form {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .add-form input, .add-form textarea, .add-form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .add-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .add-form button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Public Posts and Stories</h1>
+        <p>View everyone's shared posts and stories here!</p>
+    </header>
+    
+    <div class="add-form">
+        <h2>Add a New Post or Story</h2>
+        <select id="type">
+            <option value="post">Post (Short Update)</option>
+            <option value="story">Story (Longer Content)</option>
+        </select>
+        <input type="text" id="title" placeholder="Title" required>
+        <textarea id="content" placeholder="Content" rows="4" required></textarea>
+        <button onclick="addContent()">Submit</button>
+    </div>
+    
+    <div class="feed" id="feed">
+        <!-- Sample posts and stories -->
+        <div class="post">
+            <h3>Exciting News!</h3>
+            <p>Just launched my new app. Check it out!</p>
+            <small>Posted by: Anonymous | Date: 2023-10-05</small>
+        </div>
+        <div class="story">
+            <h3>My Journey to the Mountains</h3>
+            <p>It all started when I decided to hike the tallest peak. The views were breathtaking, and I learned so much about perseverance...</p>
+            <small>Posted by: Traveler | Date: 2023-10-04</small>
+        </div>
+        <div class="post">
+            <h3>Recipe Share</h3>
+            <p>Try this easy pasta recipe—it's a family favorite!</p>
+            <small>Posted by: Chef | Date: 2023-10-03</small>
+        </div>
+    </div>
+    
+    <script>
+        function addContent() {
+            const type = document.getElementById('type').value;
+            const title = document.getElementById('title').value;
+            const content = document.getElementById('content').value;
+            if (!title || !content) {
+                alert('Please fill in all fields!');
+                return;
+            }
+            const feed = document.getElementById('feed');
+            const newItem = document.createElement('div');
+            newItem.className = type;
+            newItem.innerHTML = `<h3>${title}</h3><p>${content}</p><small>Posted by: You | Date: ${new Date().toISOString().split('T')[0]}</small>`;
+            feed.insertBefore(newItem, feed.firstChild); // Add to top
+            // Clear form
+            document.getElementById('title').value = '';
+            document.getElementById('content').value = '';
+        }
+    </script>
+</body>
+</html>
